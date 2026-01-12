@@ -1,10 +1,8 @@
 
+const shortid = require('shortid');
 const URL=require('../models/model')
 
-const{nanoid}=require('nanoid')
-
-
-
+// Controllers 
 async function handleGenerateNewShortURL(req,res){
     const body = req.body
     if(!body.url){
@@ -12,7 +10,7 @@ async function handleGenerateNewShortURL(req,res){
             message:"url is required"
         })
     }
-    const shortId=nanoid(8);
+    const shortId=shortid();
 
     await URL.create({
         shortId:shortId,
@@ -27,12 +25,11 @@ async function handleGenerateNewShortURL(req,res){
     })
 
 
-
 }
 
 async function handleAnanlytics(req,res){
 
-    const shortId= req.params.shortId;
+    const shortId= req.params.shortId; //
 
     const result= await URL.findOne({
         shortId

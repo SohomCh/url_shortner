@@ -1,9 +1,6 @@
-const mongoose = require('mongoose')
-require('dotenv').config()
-const url = process.env.MONGOODB_URL
-mongoose.connect(url)
-console.log("Mongodb is connected")
 
+
+const mongoose = require('mongoose')
 
 const urlSchema = new mongoose.Schema(
   {
